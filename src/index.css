@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@font-face {
+  font-family: "Funnel Display";
+  src: url("/fonts/FunnelDisplay.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("/fonts/FunnelSans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/SplineSansMono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Funnel Display";
+  --font-sans: "Funnel Sans";
+  --font-mono: "Spline Sans Mono";
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-[1440px] px-6;
+  }
+}
+
+body {
+  background: #0d0e10;
+}
