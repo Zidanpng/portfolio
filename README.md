@@ -1,11 +1,11 @@
 # Developer Portfolio
 
-Personal portfolio built with **React**, **Vite**, **Tailwind CSS v4**, and **DaisyUI**, featuring a dark minimal theme (`#0D0E10` background, `#FF5FA2` accent) and custom local typography (`Funnel Display`, `Funnel Sans`, `Spline Sans Mono`).
+Personal portfolio built with **React**, **Vite**, **Tailwind CSS**, and **DaisyUI**.
 
 ## Live Demo
 
-- **Live Site:** `https://your-deployed-url.com`
-- **Repository:** `https://github.com/Zidanpng/<repo-name>`
+- **Live Site:** `https://portfolio.zidanbot3286.workers.dev/`
+- **Repository:** `https://github.com/Zidanpng/portfolio.git`
 
 ## Sections Included
 
@@ -23,7 +23,5 @@ Personal portfolio built with **React**, **Vite**, **Tailwind CSS v4**, and **Da
 ## Tech Stack
 
 - React + Vite
-- Tailwind CSS v4 + DaisyUI
-- Local Fonts (`Funnel Display`, `Funnel Sans`, `Spline Sans Mono`)
-
-## Getting Started
+- Tailwind CSS + DaisyUI
+- Local font assets in `public/fonts/`[cite: 3]
