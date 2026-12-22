@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import About from "./components/About";
 import Blog from "./components/Blog";
 import Contact from "./components/Contact";
@@ -5,18 +6,27 @@ import Education from "./components/Education";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
+import Journey from "./components/Journey";
 import Navbar from "./components/Navbar";
-import Projects from "./components/Projects";
+import Projects, { ProjectPage } from "./components/Projects";
 import Skills from "./components/Skills";
 import VideoResume from "./components/VideoResume";
 
-const App = () => {
-  return (
-    <div
-      id="top"
-      className="min-h-screen bg-[#0D0E10] container-main text-[#ededef]"
-    >
-      <Navbar />
+export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  const slug = hash.startsWith("#/project/") ? hash.slice(10) : null;
+  useEffect(() => {
+    if (slug || !hash) window.scrollTo({ top: 0, behavior: "instant" });
+    else document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, slug]);
+  return <div id="top" className="container-main min-h-screen bg-[#0D0E10] text-[#ededef]">
+    <Navbar />
+    <main>{slug ? <ProjectPage slug={slug} /> : <>
       <Hero />
       <About />
       <Skills />
@@ -24,11 +34,10 @@ const App = () => {
       <Experience />
       <Projects />
       <Blog />
+      <Journey />
       <VideoResume />
       <Contact />
-      <Footer />
-    </div>
-  );
-};
-
-export default App;
+    </>}</main>
+    <Footer />
+  </div>;
+}

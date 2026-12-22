@@ -1,125 +1,30 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { projectsData } from "../data/projects";
 
-const Projects = () => {
-  const [selected, setSelected] = useState(null);
+function ProjectImage({ project }) {
+  const [failed, setFailed] = useState(false);
+  if (failed || !project.image) return <ProjectArtwork type={project.visual} />;
+  return <img src={project.image} alt={`${project.name} screenshot`} onError={() => setFailed(true)} className="aspect-video w-full object-cover" />;
+}
 
-  return (
-    <section id="projects" className="mt-28 border-t border-gray-700 pt-14">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <p className="font-mono text-[12px] text-[#FF5FA2]">05 / PROJECTS</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            Selected Work
-          </h2>
-        </div>
-        <p className="font-mono text-[12px] text-gray-400">
-          CLICK VIEW MORE FOR STACK, CLIENT REPO & CHALLENGES
-        </p>
-      </div>
+function ProjectArtwork({ type }) {
+  const content = {
+    warm: <><div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold tracking-wide text-[#FF5FA2]">warmpaws</span><span className="h-2 w-12 rounded-full bg-gray-700"/></div><div className="grid grid-cols-[1fr_.7fr] gap-3"><div><div className="h-3 w-4/5 rounded bg-gray-500/50"/><div className="mt-2 h-2 w-full rounded bg-gray-700"/><div className="mt-1 h-2 w-3/4 rounded bg-gray-700"/><div className="mt-4 h-7 w-20 rounded-full bg-[#FF5FA2]"/></div><div className="rounded-lg bg-[#26332e] p-3"><div className="mx-auto h-12 w-12 rounded-full border border-emerald-200/30 bg-emerald-200/10"/><div className="mx-auto mt-2 h-2 w-4/5 rounded bg-gray-500/60"/></div></div></>,
+    apps: <><div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold text-gray-200">Discover apps</span><span className="rounded-full bg-gray-700 px-2 py-1 text-[8px] text-gray-300">Explore</span></div><div className="grid grid-cols-3 gap-2">{["#a7b4e8","#e7b49c","#b6d7b9"].map((c,i)=><div key={c} className="rounded-lg border border-gray-700 bg-[#191b20] p-2"><div className="mx-auto h-7 w-7 rounded-lg" style={{background:c}}/><div className="mt-2 h-1.5 rounded bg-gray-600"/><div className="mt-1 h-1 w-2/3 rounded bg-gray-700"/></div>)}</div><div className="mt-4 flex items-end gap-1">{[35,55,42,78,62,90,70].map((h,i)=><div key={i} className="flex-1 rounded-t bg-[#FF5FA2]/70" style={{height:`${h/2}px`}}/>)}</div></>,
+    parcel: <><div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold text-gray-200">Parcel overview</span><span className="text-[8px] text-[#FF5FA2]">TRACKING LIVE</span></div><div className="rounded-lg border border-gray-700 bg-[#15171b] p-3"><div className="flex items-center justify-between"><div><div className="h-1.5 w-16 rounded bg-gray-600"/><div className="mt-2 h-2 w-24 rounded bg-gray-400/70"/></div><div className="h-7 w-7 rounded-lg bg-[#FF5FA2]/20"/></div><div className="mt-4 flex items-center gap-1">{[1,2,3,4].map(n=><div key={n} className="flex flex-1 items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#FF5FA2]"/><span className="h-px flex-1 bg-gray-700"/></div>)}</div></div><div className="mt-3 grid grid-cols-2 gap-2"><div className="h-8 rounded bg-gray-700/40"/><div className="h-8 rounded bg-gray-700/40"/></div></>
+  };
+  return <div aria-hidden="true" className="project-art flex items-center justify-center overflow-hidden p-7"><div className="project-art-window w-full max-w-[290px] rounded-xl p-4">{content[type]}</div></div>;
+}
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {projectsData.map((project) => (
-          <article
-            key={project.slug}
-            className="flex flex-col justify-between rounded-xl border border-gray-800 bg-[#131518] overflow-hidden"
-          >
-            <div>
-              <img
-                src={project.image}
-                alt={project.name}
-                className="h-48 w-full object-cover border-b border-gray-800"
-              />
-              <div className="p-6">
-                <h3 className="font-display text-2xl font-semibold">
-                  {project.name}
-                </h3>
-                <p className="mt-2 text-sm text-gray-400">
-                  {project.shortDesc}
-                </p>
-              </div>
-            </div>
-            <div className="px-6 pb-6">
-              <button
-                type="button"
-                onClick={() => setSelected(project)}
-                className="btn btn-sm bg-[#FF5FA2] text-black hover:bg-[#f77fb1] border-0 font-sans"
-              >
-                View More / Details
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+export default function Projects() {
+  return <section id="projects" className="section-shell"><div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="eyebrow">05 / SELECTED WORK</p><h2 className="section-title">A few things<br/>I’ve brought to life.</h2></div><p className="max-w-xs text-sm leading-6 text-gray-500">A selection of interfaces, systems, and practical problems explored through code.</p></div>
+    <div className="mt-10 space-y-8">{projectsData.map((project,index)=><article key={project.slug} className="project-row panel overflow-hidden"><ProjectImage project={project}/><div className="flex flex-col justify-center p-6 md:p-10"><div className="flex items-center justify-between gap-3"><span className="eyebrow">{project.category}</span><span className="font-mono text-[10px] text-gray-500">{project.year}</span></div><h3 className="mt-3 font-display text-4xl font-semibold">{project.name}</h3><p className="mt-3 text-base leading-6 text-gray-400">{project.shortDesc}</p><div className="mt-5 flex flex-wrap gap-2">{project.stack.slice(0,3).map(t=><span key={t} className="skill-chip">{t}</span>)}</div><a href={`#/project/${project.slug}`} className="mt-6 flex items-center justify-between border-t border-gray-800 pt-4 text-left text-sm font-semibold text-gray-200 hover:text-[#FF5FA2]">View details <span className="text-[#FF5FA2]">↗</span></a></div></article>)}</div>
+    </section>;
+}
 
-      {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-gray-700 bg-[#0D0E10] p-6 md:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[12px] text-[#FF5FA2]">
-                  PROJECT CASE STUDY
-                </p>
-                <h3 className="mt-1 font-display text-3xl font-semibold">
-                  {selected.name}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="btn btn-sm btn-ghost text-gray-300"
-              >
-                Close
-              </button>
-            </div>
-
-            <p className="mt-4 text-gray-300">{selected.shortDesc}</p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {selected.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-gray-700 px-3 py-1 font-mono text-[11px]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-6 space-y-3 text-sm text-gray-300">
-              <p>
-                <span className="font-mono text-[#FF5FA2]">Challenges: </span>
-                {selected.challenges}
-              </p>
-              <p>
-                <span className="font-mono text-[#FF5FA2]">Future Plans: </span>
-                {selected.improvements}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={selected.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-sm bg-[#FF5FA2] text-black hover:bg-[#f77fb1] border-0"
-              >
-                Live Project
-              </a>
-              <a
-                href={selected.clientRepo}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-sm btn-outline border-gray-700 text-[#ededef]"
-              >
-                Client GitHub Repo
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-};
-
-export default Projects;
+export function ProjectPage({ slug }) {
+  const selected = projectsData.find(p => p.slug === slug);
+  const back = <a href="#projects" className="text-sm text-gray-400 hover:text-[#FF5FA2]">← Back to projects</a>;
+  if (!selected) return <section className="py-20"><p className="mb-4">Project not found.</p>{back}</section>;
+  return <article className="mx-auto max-w-3xl py-12">{back}<p className="eyebrow mt-8">{selected.category} / {selected.year}</p><h1 className="section-title">{selected.name}</h1><div className="mt-8"><ProjectImage project={selected}/><p className="mt-6 text-base leading-7 text-gray-300">{selected.overview}</p><div className="mt-7 grid gap-6 sm:grid-cols-2"><div><p className="eyebrow">MY CONTRIBUTION</p><p className="mt-2 text-sm leading-6 text-gray-300">{selected.role}</p></div><div><p className="eyebrow">TECHNOLOGY STACK</p><div className="mt-3 flex flex-wrap gap-2">{selected.stack.map(t=><span key={t} className="skill-chip">{t}</span>)}</div></div></div><div className="mt-7 grid gap-6 sm:grid-cols-2"><div className="rounded-xl border border-gray-800 bg-[#131518] p-5"><p className="eyebrow">CHALLENGES</p><p className="mt-3 text-sm leading-7 text-gray-400">{selected.challenges}</p></div><div className="rounded-xl border border-gray-800 bg-[#131518] p-5"><p className="eyebrow">NEXT ITERATION</p><p className="mt-3 text-sm leading-7 text-gray-400">{selected.improvements}</p></div></div><div className="mt-7 flex flex-wrap gap-3">{selected.liveUrl?<a href={selected.liveUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#FF5FA2] px-5 py-3 text-sm font-semibold text-black hover:bg-[#ff8cba]">View live project ↗</a>:<span className="rounded-full border border-gray-700 px-5 py-3 text-xs text-gray-500">Live demo link not supplied</span>}{selected.clientRepo?<a href={selected.clientRepo} target="_blank" rel="noreferrer" className="rounded-full border border-gray-700 px-5 py-3 text-sm text-gray-200 hover:border-[#FF5FA2] hover:text-[#FF5FA2]">Client repository ↗</a>:<span className="rounded-full border border-gray-800 px-5 py-3 text-xs text-gray-600">Repository link not supplied</span>}</div></div></article>;
+}

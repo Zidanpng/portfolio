@@ -1,82 +1,75 @@
+// Check each "challenges" and "improvements" line and change it to match your own experience.
 export const projectsData = [
   {
-    slug: "warmpaws",
-    image: "/projects/warmpaws.png",
-    name: "WarmPaws",
-    category: "PET CARE · RESPONSIVE SPA",
-    year: "2025",
+    slug: "paw-mart",
+    image: "/projects/paw-mart.png",
+    name: "PAW MART",
+    category: "PET ADOPTION & SUPPLIES",
+    year: "FULL STACK",
     visual: "warm",
     shortDesc:
-      "A winter-focused pet-care experience designed to help owners discover practical seasonal care services and guidance.",
+      "A place to find pets for adoption and pet supplies, with user listings and orders.",
     overview:
-      "WarmPaws is a responsive single-page pet-care website built around a winter-care theme. The experience brings service information into a friendly interface and uses Firebase authentication for account-related flows.",
-    stack: [
-      "React",
-      "Tailwind CSS",
-      "DaisyUI",
-      "React Router",
-      "Firebase Auth",
-      "AOS",
-    ],
-    liveUrl: "",
-    clientRepo: "https://github.com/Zidanpng/warmpaws-client",
-    challenges:
-      "Balancing seasonal care content with straightforward navigation on smaller screens, while keeping authentication states and route transitions understandable.",
-    improvements:
-      "Add appointment or clinic-booking workflows, persistent care reminders, stronger form validation, and TypeScript coverage across the application.",
-    role: "Frontend development and Firebase authentication integration",
-  },
-  {
-    slug: "app-store-interface",
-    image: "/projects/app-store.png",
-    name: "App Store Interface",
-    category: "CATALOG · DATA VISUALIZATION",
-    year: "2025",
-    visual: "apps",
-    shortDesc:
-      "An app catalogue interface with detail views, install state, and rating visualizations.",
-    overview:
-      "A React application catalogue that lets visitors explore app information, inspect details, and manage a locally persisted installed-app list. Recharts is used to present rating data visually.",
+      "PAW MART connects loving homes with pets in need of adoption. Visitors can browse pets and supplies, and users can add listings, manage them and view their orders.",
     stack: [
       "React",
       "React Router",
-      "Recharts",
-      "Tailwind CSS",
-      "localStorage",
-    ],
-    liveUrl: "",
-    clientRepo: "https://github.com/Zidanpng/app-store-client",
-    challenges:
-      "Keeping installed-app state consistent between the catalogue and installed views, and presenting chart information clearly without making the interface feel crowded.",
-    improvements:
-      "Add search and filtering, improve accessibility of chart summaries, and move the local state model to TypeScript with a more robust persistence strategy.",
-    role: "Frontend development, UI state, and data visualization",
-  },
-  {
-    slug: "zap-shift",
-    image: "/projects/zap-shift.png",
-    name: "Zap Shift",
-    category: "PARCEL DELIVERY · FULL STACK",
-    year: "2026",
-    visual: "parcel",
-    shortDesc:
-      "A parcel-delivery platform with parcel records, tracking identifiers, authentication, and payment workflow integration.",
-    overview:
-      "Zap Shift is a full-stack parcel-delivery project. Its backend uses Express and MongoDB to manage parcel records and tracking IDs, with Firebase token verification and Stripe checkout-session integration.",
-    stack: [
-      "React",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "Firebase Admin",
-      "Stripe",
+      "Firebase Auth",
+      "Tailwind CSS",
     ],
-    liveUrl: "",
-    clientRepo: "https://github.com/Zidanpng/zap-shift-client",
+    liveUrl: "https://paw-mart.zidanbot3286.workers.dev/",
+    clientRepo: "https://github.com/Zidanpng/assignment-10-client",
     challenges:
-      "Connecting authenticated client requests to protected API routes, structuring parcel tracking data, and keeping payment-session creation separate from parcel management logic.",
+      "Keeping each user's listings and orders linked to the right account across the client, server and database.",
     improvements:
-      "Add automated API tests, richer parcel status history, role-based operational dashboards, and stronger deployment monitoring.",
-    role: "Full-stack project development with a focus on API and database integration",
+      "Add search and filtering, stronger server-side authorization checks and order status updates.",
+    role: "Full-stack development",
+  },
+  {
+    slug: "pet-care",
+    image: "/projects/pet-care.png",
+    name: "Pet Care",
+    category: "WINTER PET CARE",
+    year: "FRONTEND",
+    visual: "warm",
+    shortDesc:
+      "Winter care services for pets, with service details and account sign-in.",
+    overview:
+      "Pet Care presents winter care services for pets in a simple interface with an image slider, service cards, a service details page, and login and registration.",
+    stack: [
+      "React",
+      "React Router",
+      "Firebase Auth",
+      "Tailwind CSS",
+      "DaisyUI",
+    ],
+    liveUrl: "https://pet-care09.zidanbot3286.workers.dev/",
+    clientRepo: "https://github.com/Zidanpng/assignment-9",
+    challenges:
+      "Handling signed-in and signed-out states cleanly while moving between pages.",
+    improvements:
+      "Add service booking and better layouts for loading and error states.",
+    role: "Frontend development",
+  },
+  {
+    slug: "hero-io",
+    image: "/projects/hero-io.png",
+    name: "HERO.IO",
+    category: "APP SHOWCASE",
+    year: "FRONTEND",
+    visual: "apps",
+    shortDesc:
+      "A site for exploring productivity apps and keeping track of installed ones.",
+    overview:
+      "HERO.IO showcases productivity apps, with a home page, an apps page to explore them and an installations page.",
+    stack: ["React", "React Router", "Recharts", "Tailwind CSS", "DaisyUI"],
+    liveUrl: "https://hero-io.zidanbot3286.workers.dev/",
+    clientRepo: "https://github.com/Zidanpng/assignment-8",
+    challenges: "Keeping the installed apps list consistent between pages.",
+    improvements: "Add sorting and filtering, and improve accessibility.",
+    role: "Frontend development",
   },
 ];

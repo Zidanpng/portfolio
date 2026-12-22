@@ -1,38 +1,13 @@
-import React from "react";
-
-const About = () => {
-  return (
-    <section id="about" className="mt-28 border-t border-gray-700 pt-14">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          <p className="font-mono text-[12px] text-[#FF5FA2]">01 / ABOUT ME</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            Journey, craft, and what happens off-screen.
-          </h2>
-        </div>
-
-        <div className="space-y-5 font-sans text-gray-300 leading-relaxed">
-          <p>
-            I started my programming journey with the MERN stack—learning how
-            MongoDB, Express.js, React, and Node.js fit together—before
-            expanding in a second phase into TypeScript, Next.js, Redux, Prisma,
-            PostgreSQL, SQL, and Mongoose. After a pause in practice, I rebuilt
-            momentum through hands-on shipping rather than passive notes.
-          </p>
-          <p>
-            The work I enjoy most sits at the seam between clean interfaces and
-            predictable data: turning rough specs into responsive layouts, clear
-            state transitions, and maintainable APIs.
-          </p>
-          <p className="text-gray-400">
-            Outside of coding, I keep a grounded, iterative routine—favoring
-            lightweight tools, tidy desk setups, and quiet resets away from the
-            editor.
-          </p>
-        </div>
+export default function About() {
+  return <section id="about" className="section-shell">
+    <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <div><p className="eyebrow">01 / A LITTLE ABOUT ME</p><h2 className="section-title">Curious by nature.<br/><span className="text-gray-500">Builder by choice.</span></h2></div>
+      <div className="section-copy space-y-5 text-sm md:text-base">
+        <p>I began my web development journey with the MERN stack, learning how MongoDB, Express, React, and Node.js work together to power a complete application. Building projects helped me move from understanding individual technologies to seeing how the pieces connect.</p>
+        <p>Since then, I have expanded my toolkit with TypeScript, Next.js, Redux, Prisma, PostgreSQL, SQL, and Mongoose. I enjoy the part of development where thoughtful UI decisions meet reliable data handling—turning requirements into interfaces that feel clear and systems that are easier to maintain.</p>
+        <p>I learn best by building, breaking things, debugging, and trying again. Some of my most useful lessons have come from problems that were not strictly about writing code: configuring development environments, tracing network issues, and figuring out why a tool behaves differently across machines.</p>
+        <p className="text-gray-400">Away from the editor, I value a balanced routine, exploring new places and ideas, and spending time on things that help me return to a problem with a fresh perspective.</p>
       </div>
-    </section>
-  );
-};
-
-export default About;
+    </div>
+  </section>;
+}

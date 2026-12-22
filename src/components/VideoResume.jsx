@@ -1,41 +1,12 @@
-import React from "react";
+// Put your video at public/video-resume.mp4, then set this to "/video-resume.mp4"
+const videoUrl = "";
 
-const VideoResume = () => {
-  return (
-    <section id="video-resume" className="mt-28 border-t border-gray-700 pt-14">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
-        <div className="rounded-xl border border-gray-800 bg-[#131518] p-6">
-          <p className="font-mono text-[12px] text-[#FF5FA2]">
-            07 / VIDEO RESUME
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold">
-            Designation, Journey & Next Goals
-          </h2>
-          <div className="mt-5 flex aspect-video w-full items-center justify-center rounded-lg border border-dashed border-gray-700 bg-[#0D0E10] p-6 text-center font-mono text-xs text-gray-400">
-            will add video Later
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-gray-800 bg-[#131518] p-6 space-y-4">
-          <h3 className="font-display text-xl font-semibold">Script Beats</h3>
-          <div className="text-sm text-gray-300 space-y-2">
-            <p>
-              <span className="font-mono text-[#FF5FA2]">0:00–0:15:</span>{" "}
-              Stated my designation clearly.
-            </p>
-            <p>
-              <span className="font-mono text-[#FF5FA2]">0:15–0:45:</span>{" "}
-              30-second work journey (MERN → TypeScript/Next.js/SQL/Prisma).
-            </p>
-            <p>
-              <span className="font-mono text-[#FF5FA2]">0:45–2:00:</span> Key
-              lessons learned and what I plan to learn next.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default VideoResume;
+export default function VideoResume() {
+  return <section id="video-resume" className="section-shell">
+    <p className="eyebrow">07 / VIDEO INTRODUCTION</p>
+    <h2 className="section-title">A face, a voice,<br/>and the journey.</h2>
+    <div className="mt-8 flex aspect-video max-w-3xl items-center justify-center overflow-hidden rounded-2xl border border-gray-700 bg-[#131518]">
+      {videoUrl ? <video src={videoUrl} controls preload="metadata" className="h-full w-full" /> : <p className="font-display text-xl">Video introduction coming soon</p>}
+    </div>
+  </section>;
+}

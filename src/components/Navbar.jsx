@@ -1,131 +1,33 @@
-import React from "react";
+import { useState } from "react";
 import image from "../assets/test-logo.png";
 
 const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
-  { label: "Video", href: "#video-resume" },
-  { label: "Contacts", href: "#contact" },
+  { label: "About", href: "#about" }, { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" }, { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" }, { label: "Stories", href: "#blog" },
+  { label: "Journey", href: "#journey" }, { label: "Video", href: "#video-resume" }, { label: "Contact", href: "#contact" },
 ];
 
-const Navbar = () => {
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <div className="navbar bg-[#0D0E10] shadow-sm">
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-            <svg
-              aria-label="Menu"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />
-            </svg>
-          </div>
-          <ul
-            tabIndex={-1}
-            className="menu menu-sm dropdown-content bg-[#131518] border border-gray-800 rounded-box z-20 mt-3 w-52 p-2 shadow"
-          >
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="font-sans text-[#ededef]">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li className="mt-1 border-t border-gray-800 pt-1">
-              <a
-                href="https://github.com/Zidanpng"
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs text-gray-300"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/mosaddeque-hasan-z/"
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs text-gray-300"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.facebook.com/mosaddeque.hasan.3"
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs text-gray-300"
-              >
-                Facebook
-              </a>
-            </li>
-          </ul>
+    <header className="nav-glass sticky top-0 z-40">
+      <nav aria-label="Main navigation" className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4">
+        <a href="#top" onClick={close} className="flex items-center gap-3" aria-label="Go to homepage">
+          <img src={image} alt="Zidan portfolio mark" className="h-10 w-10 rounded-lg object-contain" />
+          <span className="font-display text-xl font-semibold tracking-tight">zidan<span className="text-[#FF5FA2]">.</span></span>
+        </a>
+        <div className="hidden items-center gap-1 xl:flex">
+          {navItems.map(item => <a key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm text-gray-400 hover:bg-white/[.04] hover:text-white">{item.label}</a>)}
         </div>
-        <a
-          href="#top"
-          className="btn btn-ghost text-xl font-display text-[#ededef]"
-        >
-          <img
-            src={image}
-            className="w-15 h-15 text-[#FF5FA2]"
-            alt="Portfolio logo"
-          />
-          Portfolio
-        </a>
-      </div>
-
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1 font-sans text-[#ededef]">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="hover:text-[#FF5FA2]">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="navbar-end gap-2">
-        <a
-          href="https://github.com/Zidanpng"
-          target="_blank"
-          rel="noreferrer"
-          className="hidden xl:inline-flex btn btn-sm btn-ghost font-mono text-xs text-gray-300 hover:text-[#FF5FA2]"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://www.linkedin.com/in/mosaddeque-hasan-z/"
-          target="_blank"
-          rel="noreferrer"
-          className="hidden xl:inline-flex btn btn-sm btn-ghost font-mono text-xs text-gray-300 hover:text-[#FF5FA2]"
-        >
-          LinkedIn
-        </a>
-        <a
-          href="#contact"
-          className="btn bg-[#FF5FA2] text-black font-sans hover:bg-[#f77fb1] border-0"
-        >
-          Start a project
-        </a>
-      </div>
-    </div>
+        <div className="flex items-center gap-3">
+          <a href="https://github.com/Zidanpng" target="_blank" rel="noreferrer" className="hidden text-xs text-gray-400 hover:text-[#FF5FA2] sm:inline">GITHUB ↗</a>
+          <a href="#contact" className="hidden rounded-full bg-[#FF5FA2] px-4 py-2.5 text-xs font-semibold text-[#111] hover:bg-[#ff8cba] sm:inline-flex">Let’s talk <span aria-hidden="true">↗</span></a>
+          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(v => !v)} className="grid h-10 w-10 place-items-center rounded-full border border-gray-700 text-xl text-white xl:hidden">{open ? "×" : "☰"}</button>
+        </div>
+      </nav>
+      {open && <div className="border-t border-gray-800 pb-5 pt-3 xl:hidden"><div className="grid grid-cols-2 gap-2">{navItems.map(item => <a key={item.href} href={item.href} onClick={close} className="rounded-lg px-3 py-3 text-sm text-gray-300 hover:bg-white/[.05] hover:text-[#FF5FA2]">{item.label}</a>)}</div><div className="mt-3 flex gap-4 border-t border-gray-800 pt-4 text-xs text-gray-400"><a href="https://www.linkedin.com/in/mosaddeque-hasan-z/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://www.facebook.com/mosaddeque.hasan.3" target="_blank" rel="noreferrer">Facebook ↗</a></div></div>}
+    </header>
   );
-};
-
-export default Navbar;
+}
