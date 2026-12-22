@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 // Put your video at public/video-resume.mp4
-const videoUrl = "/video-resume.mp4";
+// const videoUrl = "/video-resume.mp4";
 
 // Change "at" (seconds) to match your recording
 const chapters = [
@@ -63,7 +63,7 @@ export default function VideoResume() {
           />
           <video
             ref={video}
-            src={videoUrl}
+            // src={videoUrl}
             controls
             playsInline
             preload="metadata"

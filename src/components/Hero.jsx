@@ -86,10 +86,10 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero-photo mx-auto w-[calc(100%_-_12px)] max-w-[min(320px,max(200px,calc((100svh_-_250px)*0.8)))]">
+      <div className="hero-photo mx-auto w-[calc(100%-12px)] max-w-[min(320px,max(200px,calc((100svh-250px)*0.8)))]">
         <div className="overflow-hidden rounded-2xl border border-gray-700 bg-[#131518]">
           <img
-            src="https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/933412784_1905599820805196_4875473643665871834_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1536x2048&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=LdZkqs3gVIoQ7kNvwHeXk72&_nc_oc=AdqLmjC_7zCN2_6PC-ZmR7RBehm1udXoAN_kyyZ5_16VnRiXHJuGcFq3fj-8hZdbc1k&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=V6X1n-Z6hSdUC4fL3t03RQ&_nc_ss=793a8&oh=00_AQVJsKbkYeSf36Dlq0bK2uaBj69I0DvENyW_XCiGNXTsBg&oe=6B2F163D"
+            src=""
             alt="Portrait of Zidan"
             className="aspect-[4/5] w-full object-cover"
           />
