@@ -2,7 +2,7 @@
 export const projectsData = [
   {
     slug: "paw-mart",
-    image: "/projects/paw-mart.png",
+    image: "/projects/paw-mart.webp",
     name: "PAW MART",
     category: "PET ADOPTION & SUPPLIES",
     year: "FULL STACK",
@@ -30,7 +30,7 @@ export const projectsData = [
   },
   {
     slug: "pet-care",
-    image: "/projects/pet-care.png",
+    image: "/projects/pet-care.webp",
     name: "Pet Care",
     category: "WINTER PET CARE",
     year: "FRONTEND",
@@ -56,7 +56,7 @@ export const projectsData = [
   },
   {
     slug: "hero-io",
-    image: "/projects/hero-io.png",
+    image: "/projects/hero-io.webp",
     name: "HERO.IO",
     category: "APP SHOWCASE",
     year: "FRONTEND",

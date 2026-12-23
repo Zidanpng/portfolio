@@ -13,6 +13,7 @@ import Skills from "./components/Skills";
 import VideoResume from "./components/VideoResume";
 
 export default function App() {
+  const SHOW_VIDEO_RESUME = false;
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const onChange = () => setHash(window.location.hash);
@@ -21,23 +22,34 @@ export default function App() {
   }, []);
   const slug = hash.startsWith("#/project/") ? hash.slice(10) : null;
   useEffect(() => {
-    if (slug || !hash) window.scrollTo({ top: 0, behavior: "instant" });
+    if (slug || !hash) window.scrollTo({ top: 0, behavior: "auto" });
     else document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash, slug]);
-  return <div id="top" className="container-main min-h-screen bg-[#0D0E10] text-[#ededef]">
-    <Navbar />
-    <main>{slug ? <ProjectPage slug={slug} /> : <>
-      <Hero />
-      <About />
-      <Skills />
-      <Education />
-      <Experience />
-      <Projects />
-      <Blog />
-      <Journey />
-      <VideoResume />
-      <Contact />
-    </>}</main>
-    <Footer />
-  </div>;
+  return (
+    <div
+      id="top"
+      className="container-main min-h-screen bg-[#0D0E10] text-[#ededef]"
+    >
+      <Navbar />
+      <main>
+        {slug ? (
+          <ProjectPage slug={slug} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Education />
+            <Experience />
+            <Projects />
+            <Blog />
+            <Journey />
+            {SHOW_VIDEO_RESUME && <VideoResume />}
+            <Contact />
+          </>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
 }
