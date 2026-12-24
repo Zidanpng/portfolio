@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { projectsData } from "../data/projects";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
 
 const ARTWORK_CONFIG = {
   warm: {
@@ -187,11 +188,16 @@ function ProjectCard({ project }) {
   );
 }
 
-function ExternalActionLink({ href, label, variant = "secondary" }) {
+function ExternalActionLink({
+  href,
+  label,
+  variant = "secondary",
+  icon: Icon = FiArrowUpRight,
+}) {
   const styles =
     variant === "primary"
-      ? "rounded-full bg-[#FF5FA2] px-5 py-3 text-sm font-semibold text-black hover:bg-[#ff8cba]"
-      : "rounded-full border border-gray-700 px-5 py-3 text-sm text-gray-200 hover:border-[#FF5FA2] hover:text-[#FF5FA2]";
+      ? "inline-flex items-center gap-2 rounded-full bg-[#FF5FA2] px-5 py-3 text-sm font-semibold text-black hover:bg-[#ff8cba]"
+      : "inline-flex items-center gap-2 rounded-full border border-gray-700 px-5 py-3 text-sm text-gray-200 hover:border-[#FF5FA2] hover:text-[#FF5FA2]";
 
   if (!href) {
     return (
@@ -203,7 +209,8 @@ function ExternalActionLink({ href, label, variant = "secondary" }) {
 
   return (
     <a href={href} target="_blank" rel="noreferrer" className={styles}>
-      {label} ↗
+      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </a>
   );
 }
@@ -238,8 +245,12 @@ export default function Projects() {
 export function ProjectPage({ slug }) {
   const project = projectsData.find((item) => item.slug === slug);
   const backLink = (
-    <a href="#projects" className="text-sm text-gray-400 hover:text-[#FF5FA2]">
-      ← Back to projects
+    <a
+      href="#projects"
+      className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-[#FF5FA2]"
+    >
+      <FiArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>Back to projects</span>
     </a>
   );
 
@@ -309,6 +320,7 @@ export function ProjectPage({ slug }) {
                 : "Live demo link not supplied"
             }
             variant="primary"
+            icon={FiArrowUpRight}
           />
           <ExternalActionLink
             href={project.clientRepo}
@@ -317,6 +329,7 @@ export function ProjectPage({ slug }) {
                 ? "Client repository"
                 : "Repository link not supplied"
             }
+            icon={FaGithub}
           />
         </div>
       </div>

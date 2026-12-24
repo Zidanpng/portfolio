@@ -125,7 +125,7 @@ export default function Blog() {
     <section id="blog" className="section-shell">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="eyebrow">06 / FIELD NOTES</p>
+          <p className="eyebrow">06 / STORIES</p>
           <h2 className="section-title">
             Stories behind
             <br />
