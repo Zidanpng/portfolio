@@ -446,3 +446,25 @@
   opacity: 0;
   translate: 0 28px;
 }
+/* Project card hover */
+.project-row {
+  transition: border-color 0.3s ease;
+}
+
+.project-row > img {
+  clip-path: inset(0);
+  transition:
+    scale 0.4s ease,
+    clip-path 0.4s ease;
+}
+
+@media (hover: hover) {
+  .project-row:hover {
+    border-color: rgba(255, 95, 162, 0.6);
+  }
+
+  .project-row:hover > img {
+    scale: 1.05;
+    clip-path: inset(2.381%);
+  }
+}
