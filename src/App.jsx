@@ -13,7 +13,6 @@ import Skills from "./components/Skills";
 import VideoResume from "./components/VideoResume";
 
 export default function App() {
-  const SHOW_VIDEO_RESUME = false;
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const onChange = () => setHash(window.location.hash);
@@ -44,7 +43,7 @@ export default function App() {
             <Projects />
             <Blog />
             <Journey />
-            {SHOW_VIDEO_RESUME && <VideoResume />}
+            <VideoResume />
             <Contact />
           </>
         )}

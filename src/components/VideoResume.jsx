@@ -1,9 +1,11 @@
 import { useRef } from "react";
 
-// Put your video at public/video-resume.mp4
+// Put video at public/video-resume.mp4
 // const videoUrl = "/video-resume.mp4";
 
-// Change "at" (seconds) to match your recording
+// Change "at" (seconds) to match my recording
+const videoUrl = null;
+
 const chapters = [
   { at: 0, label: "Who I am" },
   { at: 15, label: "My journey" },
@@ -16,6 +18,7 @@ const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 export default function VideoResume() {
   const video = useRef(null);
   const jump = (at) => {
+    if (!video.current) return;
     video.current.currentTime = at;
     video.current.play().catch(() => {});
   };
@@ -43,8 +46,10 @@ export default function VideoResume() {
                   className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rounded-full bg-[#FF5FA2]"
                 />
                 <button
+                  type="button"
+                  disabled={!videoUrl}
                   onClick={() => jump(c.at)}
-                  className="cursor-pointer text-left hover:text-[#FF5FA2]"
+                  className="text-left enabled:cursor-pointer enabled:hover:text-[#FF5FA2] disabled:cursor-default disabled:opacity-60"
                 >
                   <span className="block font-mono text-xs text-[#FF5FA2]">
                     {time(c.at)}
@@ -56,19 +61,30 @@ export default function VideoResume() {
           </ol>
         </div>
 
-        <div className="relative mr-3 w-[calc(100%_-_12px)] max-w-[calc((100svh_-_160px)*16/9)] justify-self-end">
+        <div className="relative mr-3 w-[calc(100%-12px)] max-w-[calc((100svh-160px)*16/9)] justify-self-end">
           <div
             aria-hidden="true"
             className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem_.75rem] border border-[#FF5FA2]/60"
           />
-          <video
-            ref={video}
-            // src={videoUrl}
-            controls
-            playsInline
-            preload="metadata"
-            className="relative aspect-video w-full rounded-[2.5rem_.75rem] bg-[#131518]"
-          />
+          {videoUrl ? (
+            <video
+              ref={video}
+              src={videoUrl}
+              controls
+              playsInline
+              preload="metadata"
+              className="relative aspect-video w-full rounded-[2.5rem_.75rem] bg-[#131518]"
+            />
+          ) : (
+            <div className="relative flex aspect-video w-full flex-col items-center justify-center rounded-[2.5rem_.75rem] bg-[#131518] p-6 text-center">
+              <span className="font-mono text-xs text-[#FF5FA2]">
+                IN PROGRESS
+              </span>
+              <p className="mt-2 font-display text-2xl font-semibold">
+                Working on video
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>
