@@ -22,6 +22,7 @@ export default function Skills() {
     return (
       <button
         key={name}
+        style={{ "--i": Math.max(project?.stack.indexOf(name) ?? 0, 0) }}
         aria-pressed={on}
         onClick={() => toggle("skill", name)}
         className={`${list ? "skill-line text-base! py-1!" : "skill-pill text-sm! px-4! py-1.5!"} ${on ? "is-on" : pick ? "is-off" : ""}`}

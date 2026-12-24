@@ -468,3 +468,21 @@
     clip-path: inset(2.381%);
   }
 }
+/* Skills light-up */
+@media (prefers-reduced-motion: no-preference) {
+  .skill-pill.is-on,
+  .skill-line.is-on {
+    animation: light-up 0.35s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.35;
+    background: transparent;
+  }
+  50% {
+    scale: 1.08;
+  }
+}
