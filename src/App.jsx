@@ -24,6 +24,34 @@ export default function App() {
     if (slug || !hash) window.scrollTo({ top: 0, behavior: "auto" });
     else document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash, slug]);
+  // Fade sections in the first time they scroll into view
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const sections = [...document.querySelectorAll(".section-shell")];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove("reveal-hidden");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+
+    sections.forEach((section) => {
+      // Sections already on screen stay as they are
+      if (section.getBoundingClientRect().top < window.innerHeight) return;
+      section.classList.add("reveal", "reveal-hidden");
+      observer.observe(section);
+    });
+
+    return () => {
+      observer.disconnect();
+      sections.forEach((s) => s.classList.remove("reveal", "reveal-hidden"));
+    };
+  }, [slug]);
   return (
     <div
       id="top"
