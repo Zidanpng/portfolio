@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -47,24 +49,34 @@ export default function Navbar() {
             href="https://github.com/Zidanpng"
             target="_blank"
             rel="noreferrer"
-            className="hidden text-xs text-gray-400 hover:text-[#FF5FA2] sm:inline"
+            className="hidden items-center gap-1.5 text-xs text-gray-400 hover:text-[#FF5FA2] sm:inline-flex"
           >
-            GITHUB ↗
+            <FaGithub className="h-3.5 w-3.5 shrink-0" />
+            <span>GITHUB</span>
+            <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
           <a
             href="#contact"
-            className="hidden rounded-full bg-[#FF5FA2] px-4 py-2.5 text-xs font-semibold text-[#111] hover:bg-[#ff8cba] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-[#FF5FA2] px-4 py-2.5 text-xs font-semibold text-[#111] hover:bg-[#ff8cba] sm:inline-flex"
           >
-            Let’s talk <span aria-hidden="true">↗</span>
+            <span>Let’s talk</span>
+            <FiArrowUpRight
+              className="h-3.5 w-3.5 shrink-0"
+              aria-hidden="true"
+            />
           </a>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-gray-700 text-xl text-white xl:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-gray-700 text-white xl:hidden"
           >
-            {open ? "×" : "☰"}
+            {open ? (
+              <FiX className="h-5 w-5 shrink-0" />
+            ) : (
+              <FiMenu className="h-5 w-5 shrink-0" />
+            )}
           </button>
         </div>
       </nav>
@@ -87,15 +99,21 @@ export default function Navbar() {
               href="https://www.linkedin.com/in/mosaddeque-hasan-z/"
               target="_blank"
               rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#FF5FA2]"
             >
-              LinkedIn ↗
+              <FaLinkedin className="h-3.5 w-3.5 shrink-0" />
+              <span>LinkedIn</span>
+              <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             </a>
             <a
               href="https://www.facebook.com/mosaddeque.hasan.3"
               target="_blank"
               rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#FF5FA2]"
             >
-              Facebook ↗
+              <FaFacebook className="h-3.5 w-3.5 shrink-0" />
+              <span>Facebook</span>
+              <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>

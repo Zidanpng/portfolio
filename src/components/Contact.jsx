@@ -1,3 +1,6 @@
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
+
 const CONTACT_DETAILS = [
   {
     label: "EMAIL",
@@ -6,8 +9,9 @@ const CONTACT_DETAILS = [
       {
         href: "mailto:zidan.mosaddeque@gmail.com",
         text: "zidan.mosaddeque@gmail.com",
+        icon: FiMail,
         className:
-          "block break-all text-base text-gray-100 hover:text-[#FF5FA2]",
+          "inline-flex items-center gap-2 break-all text-base text-gray-100 hover:text-[#FF5FA2]",
       },
     ],
   },
@@ -16,9 +20,12 @@ const CONTACT_DETAILS = [
     items: [
       {
         href: "https://wa.me/8801761342009",
-        text: "Start a conversation ↗",
+        text: "Start a conversation",
+        icon: FaWhatsapp,
+        arrow: true,
         external: true,
-        className: "block text-sm text-gray-200 hover:text-[#FF5FA2]",
+        className:
+          "inline-flex items-center gap-1.5 text-sm text-gray-200 hover:text-[#FF5FA2]",
       },
     ],
   },
@@ -29,15 +36,19 @@ const CONTACT_DETAILS = [
     items: [
       {
         href: "https://github.com/Zidanpng",
-        text: "GitHub ↗",
+        text: "GitHub",
+        icon: FaGithub,
+        arrow: true,
         external: true,
-        className: "hover:text-[#FF5FA2]",
+        className: "inline-flex items-center gap-1.5 hover:text-[#FF5FA2]",
       },
       {
         href: "https://www.linkedin.com/in/mosaddeque-hasan-z/",
-        text: "LinkedIn ↗",
+        text: "LinkedIn",
+        icon: FaLinkedin,
+        arrow: true,
         external: true,
-        className: "hover:text-[#FF5FA2]",
+        className: "inline-flex items-center gap-1.5 hover:text-[#FF5FA2]",
       },
     ],
   },
@@ -65,7 +76,8 @@ export default function Contact() {
               href="mailto:zidan.mosaddeque@gmail.com"
               className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#FF5FA2] px-6 py-3 text-sm font-semibold text-[#111] transition-colors hover:bg-[#ff8cba]"
             >
-              Send me an email ↗
+              <span>Send me an email</span>
+              <FiArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
 
@@ -75,17 +87,27 @@ export default function Contact() {
                 <div key={group.label} className="py-4 first:pt-0 last:pb-0">
                   <p className="eyebrow">{group.label}</p>
                   <div className={group.wrapperClassName ?? "mt-2"}>
-                    {group.items.map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noreferrer" : undefined}
-                        className={item.className}
-                      >
-                        {item.text}
-                      </a>
-                    ))}
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noreferrer" : undefined}
+                          className={item.className}
+                        >
+                          {Icon && <Icon className="h-4 w-4 shrink-0" />}
+                          <span>{item.text}</span>
+                          {item.arrow && (
+                            <FiArrowUpRight
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               ))}

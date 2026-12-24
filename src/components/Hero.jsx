@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 
 export default function Hero() {
   const [resumeNote, setResumeNote] = useState("");
@@ -40,7 +42,8 @@ export default function Hero() {
             href="#projects"
             className="inline-flex items-center gap-3 rounded-full bg-[#FF5FA2] px-5 py-3 text-sm font-semibold text-[#111] hover:-translate-y-0.5 hover:bg-[#ff8cba]"
           >
-            Explore my work <span>↗</span>
+            <span>Explore my work</span>
+            <FiArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="/resume.pdf"
@@ -49,7 +52,8 @@ export default function Hero() {
             onClick={handleResume}
             className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-5 py-3 text-sm text-gray-200 hover:border-[#FF5FA2] hover:text-[#FF5FA2]"
           >
-            View résumé ↗
+            <span>View résumé</span>
+            <FiArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
         {resumeNote && (
@@ -62,28 +66,34 @@ export default function Hero() {
         )}
         <div className="mt-6 flex flex-wrap gap-4 text-xs text-gray-400">
           <a
-            className="hover:text-[#FF5FA2]"
+            className="inline-flex items-center gap-1.5 hover:text-[#FF5FA2]"
             href="https://github.com/Zidanpng"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub ↗
+            <FaGithub className="h-3.5 w-3.5 shrink-0" />
+            <span>GitHub</span>
+            <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
           <a
-            className="hover:text-[#FF5FA2]"
+            className="inline-flex items-center gap-1.5 hover:text-[#FF5FA2]"
             href="https://www.linkedin.com/in/mosaddeque-hasan-z/"
             target="_blank"
             rel="noreferrer"
           >
-            LinkedIn ↗
+            <FaLinkedin className="h-3.5 w-3.5 shrink-0" />
+            <span>LinkedIn</span>
+            <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
           <a
-            className="hover:text-[#FF5FA2]"
+            className="inline-flex items-center gap-1.5 hover:text-[#FF5FA2]"
             href="https://www.facebook.com/mosaddeque.hasan.3"
             target="_blank"
             rel="noreferrer"
           >
-            Facebook ↗
+            <FaFacebook className="h-3.5 w-3.5 shrink-0" />
+            <span>Facebook</span>
+            <FiArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { blogPosts } from "../data/posts";
+import { FiArrowUpRight, FiX } from "react-icons/fi";
 
 function StoryCard({ post, number, onRead }) {
   return (
@@ -27,9 +28,13 @@ function StoryCard({ post, number, onRead }) {
 
       <button
         onClick={onRead}
-        className="mt-7 flex cursor-pointer justify-between border-t border-gray-800 pt-4 text-sm font-semibold hover:text-[#FF5FA2]"
+        className="mt-7 flex cursor-pointer items-center justify-between border-t border-gray-800 pt-4 text-sm font-semibold hover:text-[#FF5FA2]"
       >
-        Read the story <span className="text-[#FF5FA2]">↗</span>
+        <span>Read the story</span>
+        <FiArrowUpRight
+          className="h-4 w-4 shrink-0 text-[#FF5FA2]"
+          aria-hidden="true"
+        />
       </button>
     </article>
   );
@@ -84,9 +89,9 @@ function StoryModal({ post, onClose }) {
           <button
             onClick={onClose}
             aria-label="Close story"
-            className="h-10 w-10 shrink-0 cursor-pointer rounded-full border border-gray-700 text-xl hover:border-[#FF5FA2] hover:text-[#FF5FA2]"
+            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-gray-700 hover:border-[#FF5FA2] hover:text-[#FF5FA2]"
           >
-            ×
+            <FiX className="h-5 w-5 shrink-0" />
           </button>
         </div>
 

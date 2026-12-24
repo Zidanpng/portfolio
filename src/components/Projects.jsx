@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { projectsData } from "../data/projects";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const ARTWORK_CONFIG = {
   warm: {
@@ -175,7 +176,11 @@ function ProjectCard({ project }) {
           href={`#/project/${project.slug}`}
           className="mt-6 flex items-center justify-between border-t border-gray-800 pt-4 text-left text-sm font-semibold text-gray-200 hover:text-[#FF5FA2]"
         >
-          View details <span className="text-[#FF5FA2]">↗</span>
+          <span>View details</span>
+          <FiArrowUpRight
+            className="h-4 w-4 shrink-0 text-[#FF5FA2]"
+            aria-hidden="true"
+          />
         </a>
       </div>
     </article>
