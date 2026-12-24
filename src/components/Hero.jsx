@@ -44,11 +44,12 @@ export default function Hero() {
           </a>
           <a
             href="/resume.pdf"
-            download
+            target="_blank"
+            rel="noreferrer"
             onClick={handleResume}
             className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-5 py-3 text-sm text-gray-200 hover:border-[#FF5FA2] hover:text-[#FF5FA2]"
           >
-            Download résumé ↓
+            View résumé ↗
           </a>
         </div>
         {resumeNote && (
