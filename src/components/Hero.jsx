@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa6";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiCamera } from "react-icons/fi";
 
-export default function Hero() {
+export default function Hero({ portraitSrc = "../../public/portrait" }) {
   const [resumeNote, setResumeNote] = useState("");
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
   const handleResume = async (event) => {
     try {
       const response = await fetch("/resume.pdf", { method: "HEAD" });
@@ -21,6 +23,9 @@ export default function Hero() {
       setResumeNote("My résumé is being updated. Please email me for a copy.");
     }
   };
+
+  const showPortrait = Boolean(portraitSrc) && !portraitFailed;
+
   return (
     <section className="hero-split">
       <div>
@@ -97,14 +102,46 @@ export default function Hero() {
           </a>
         </div>
       </div>
+
       <div className="hero-photo mx-auto w-[calc(100%-12px)] max-w-[min(320px,max(200px,calc((100svh-250px)*0.8)))]">
-        <div className="overflow-hidden rounded-2xl border border-gray-700 bg-[#131518]">
-          <img
-            src=""
-            alt="Portrait of Zidan"
-            className="aspect-[4/5] w-full object-cover"
-          />
-        </div>
+        {showPortrait ? (
+          <div className="overflow-hidden rounded-2xl border border-gray-700 bg-[#131518]">
+            <img
+              src={portraitSrc}
+              alt="Portrait of Zidan"
+              onError={() => setPortraitFailed(true)}
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+        ) : (
+          <div
+            role="img"
+            aria-label="In progress — working on a professional photo"
+            className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-gray-700 bg-[#131518] p-6 text-center"
+          >
+            <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-[#FF5FA2]/60" />
+            <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-[#FF5FA2]/60" />
+            <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#FF5FA2]/60" />
+            <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[#FF5FA2]/60" />
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FF5FA2]/40 bg-[#FF5FA2]/10 text-[#FF5FA2]">
+              <FiCamera className="h-5 w-5" aria-hidden="true" />
+            </div>
+
+            <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#FF5FA2]/40 bg-[#FF5FA2]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FF5FA2]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF5FA2]" />
+              In Progress
+            </span>
+
+            <p className="mt-3 text-sm font-medium text-gray-200">
+              Working on a professional photo
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-gray-500">
+              Portrait frame reserved
+            </p>
+          </div>
+        )}
+
         <div className="mt-4 flex items-center justify-between font-mono text-[10px] tracking-wider text-gray-500">
           <span>BASED IN ASIA</span>
           <span className="flex items-center gap-2">
