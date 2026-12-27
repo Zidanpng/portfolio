@@ -119,11 +119,6 @@ export default function Hero({ portraitSrc = "../../public/portrait" }) {
             aria-label="In progress — working on a professional photo"
             className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-gray-700 bg-[#131518] p-6 text-center"
           >
-            <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-[#FF5FA2]/60" />
-            <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-[#FF5FA2]/60" />
-            <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#FF5FA2]/60" />
-            <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[#FF5FA2]/60" />
-
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FF5FA2]/40 bg-[#FF5FA2]/10 text-[#FF5FA2]">
               <FiCamera className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -134,10 +129,7 @@ export default function Hero({ portraitSrc = "../../public/portrait" }) {
             </span>
 
             <p className="mt-3 text-sm font-medium text-gray-200">
-              Working on a professional photo
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-gray-500">
-              Portrait frame reserved
+              Working on a photo
             </p>
           </div>
         )}
